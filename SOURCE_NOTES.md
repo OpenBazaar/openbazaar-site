@@ -1,5 +1,28 @@
 # Homepage evidence and asset provenance
 
+Updated December 20, 2026 for the `v0.1.0-alpha.24` tag
+(`4a354d9335ce1788c0b15f9d4270cf410238ebef`, OpenBazaar/openbazaar-rs). Every
+non-APK download link on the homepage and howto was HEAD-checked (200 after
+redirects), and the release's `release` run finished green, including the home
+node image (`ghcr.io/openbazaar/ob-node:0.1.0-alpha.24`). Sizes are the asset
+bytes divided by 1,000,000, rounded. Since alpha.21 the site skipped alpha.22
+and alpha.23; notable additions in this build include the decentralized Tor
+catalog discovery mesh with no central directory (#297–#301), Monero XMR
+escrow core (#291), and discovery/checkout latency cuts (#302: ~45% faster
+multi-hop Tor discovery, ~63% faster Tor checkout, ~222 ms live catalog
+updates), plus mobile UX fixes (#303). The Android APK and `.sha256` were not
+yet attached when the site was pointed at this tag (the `mobile` run was still
+uploading); the homepage links the expected alpha.24 APK URLs. The APK size
+shown (86 MB) is provisional from the alpha.23 APK bytes and needs a quick
+update once the alpha.24 assets land.
+
+Signing was last checked on the alpha.15 `.dmg` (Developer ID Application team
+`4ZLQY6D8U5`, `spctl` `Notarized Developer ID`, stapler validate). The release
+notes for alpha.24 still say the Mac app is signed and notarized and the
+Windows installer is not signed with a developer certificate; those claims are
+unchanged on the homepage. The copy says nothing about auto-updates, since
+those rest on the release notes only.
+
 Updated November 26, 2026 for the `v0.1.0-alpha.21` tag
 (`566f01a0d1b64d5e04b57ed1eddba99e984a7996`, OpenBazaar/openbazaar-rs). Every
 download link on the homepage and howto was HEAD-checked (200 after redirects),
