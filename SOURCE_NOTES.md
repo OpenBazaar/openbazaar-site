@@ -147,15 +147,19 @@ new shops to the shared directory.
 
 - `ob-market-logo-256.png` is the brand mark, used at logo size in the header
   and footer only.
-- `assets/marketplace.jpg` is copied from
-  `output/twitter-teasers/assets/marketplace.jpg` in the main repository.
-- `assets/sales.jpg` is the top-left 1500 × 800 of
-  `output/sales-console/2026-11-12/sales-console-1920-test-data.png`, the
-  seller's sales screen in the app's dark theme with test orders, from the
-  sales console work in `5b507be` (in alpha.3, still the screenshot on this
-  page). It does not show the current wallet or Tor status.
-- Both are real app captures with demo or test data, labeled as such on the
-  page. They are not fabricated interfaces or evidence of a live market.
+- `assets/marketplace.jpg` (hero, 1600 × 900 progressive JPEG) and
+  `assets/sales.jpg` (For sellers section, 1600 × 900 progressive JPEG) were
+  replaced on Dec 20, 2026 with studio UI mockups of the OpenBazaar desktop
+  app. They are designed product illustrations rendered in headless Chrome at
+  2x from HTML/CSS, not captures of a running app.
+- The marketplace mockup shows the mainnet marketplace grid with the Capsule
+  01 merch (real product photos) and other goods priced in sats and dollars,
+  plus a persistent chat panel with encrypted peer threads over Tor. The
+  sales mockup shows the seller's Sales dashboard with revenue, fulfillment
+  and direct-to-wallet settlement metrics, an order list, and an order detail
+  panel with an on-chain Bitcoin confirmation and encrypted buyer chat.
+- The listings, orders, buyers, addresses and revenue figures in both mockups
+  are illustrative sample data, not records of real trades.
 - Fonts, all SIL Open Font License 1.1 and self-hosted: Bricolage Grotesque
   (condensed headlines, Fontsource Latin subset), Instrument Sans (body),
   IBM Plex Mono 400/500 (labels and figures, Fontsource Latin subset).
