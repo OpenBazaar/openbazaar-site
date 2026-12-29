@@ -189,7 +189,7 @@
         <div class="faq">
           <details id="ready" open>
             <summary>Can I use it for real sales today?</summary>
-            <p>No. This is an early test version (alpha 24) that runs on test networks, where coins are free and worth nothing. Set up a shop, place test orders and tell us what’s missing, but don’t send it real money. The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate, so SmartScreen may warn you; the download section explains how to open it.</p>
+            <p>No. This is an early test version (<span data-release-text="short">alpha 25</span>) that runs on test networks, where coins are free and worth nothing. Set up a shop, place test orders and tell us what’s missing, but don’t send it real money. The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate, so SmartScreen may warn you; the download section explains how to open it.</p>
           </details>
           <details>
             <summary>Who else is on it?</summary>
@@ -226,7 +226,7 @@
     <section id="start" class="section start" aria-labelledby="start-heading">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Version 0.1.0 alpha 24</p>
+          <p class="eyebrow">Version <span data-release-text="long">0.1.0 alpha 25</span></p>
           <h2 id="start-heading">Try it today, with test coins</h2>
           <p class="section-intro">One app does everything, with no sign-up. Open it and your shop is open, quit and it closes. The app connects through Tor on its own; you don’t install Tor.</p>
         </div>
@@ -249,26 +249,38 @@
           </article>
         </div>
 
+        <div class="quickstart" id="quickstart">
+          <h3>Quick start for testers</h3>
+          <ol>
+            <li><span>Install the app, set a wallet password, and choose “Shop”.</span></li>
+            <li><span>Open Wallet, then Receive bitcoin, and copy the address. Testnet4 addresses start with <code>tb1</code>.</span></li>
+            <li><span>Paste that address into a faucet and request coins: <a href="https://mempool.space/testnet4/faucet">mempool.space</a>, <a href="https://testnet4.info/">testnet4.info</a>, <a href="https://eternitybits.com/faucet/">EternityBits</a>, or <a href="https://bitcoinfaucet.uo1.net/">uo1.net</a>. These coins have no value.</span></li>
+            <li><span>Wait until the wallet shows a balance. The first scan can take a while.</span></li>
+            <li><span>Open a demo shop, place a test order, and pay from the app wallet.</span></li>
+          </ol>
+          <p>Report bugs on <a href="https://github.com/OpenBazaar/openbazaar-rs/issues">GitHub issues</a>. Report security issues privately with a <a href="https://github.com/OpenBazaar/openbazaar-rs/security/advisories/new">security advisory</a>.</p>
+        </div>
+
         <p id="release-notes" class="notice" role="note"><strong>Your computer may warn you the first time</strong> The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate: when SmartScreen says it protected your PC, choose “More info”, then “Run anyway”. On Linux, make the AppImage executable with <code>chmod +x</code> first. Older builds, before alpha 15, may not open on macOS; if the dialog says the app is damaged, run <code>xattr -cr /Applications/OpenBazaar.app</code> in Terminal, then open the app normally.</p>
 
         <div class="release-table" aria-label="Downloads">
           <article class="release-row">
             <h3>macOS</h3>
             <p>Apple silicon and Intel</p>
-            <a class="button" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_universal.dmg">Download for Mac <span class="dl-size">80 MB</span></a>
-            <p class="dl-alt">or the <a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_universal.app.zip">zipped app</a></p>
+            <a class="button" data-release-asset="dmg" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_universal.dmg">Download for Mac <span class="dl-size" data-release-size="dmg">79 MB</span></a>
+            <p class="dl-alt">or the <a data-release-asset="zip" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_universal.app.zip">zipped app</a></p>
           </article>
           <article class="release-row">
             <h3>Windows</h3>
             <p>64-bit Windows</p>
-            <a class="button" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_x64-setup.exe">Download for Windows <span class="dl-size">26 MB</span></a>
+            <a class="button" data-release-asset="exe" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_x64-setup.exe">Download for Windows <span class="dl-size" data-release-size="exe">26 MB</span></a>
             <p class="dl-alt">Installer, see the warning note above</p>
           </article>
           <article class="release-row">
             <h3>Linux</h3>
             <p>x86_64</p>
-            <a class="button" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_amd64.AppImage">Download AppImage <span class="dl-size">119 MB</span></a>
-            <p class="dl-alt">or the <a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_amd64.deb">.deb for Debian and Ubuntu</a></p>
+            <a class="button" data-release-asset="appimage" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_amd64.AppImage">Download AppImage <span class="dl-size" data-release-size="appimage">119 MB</span></a>
+            <p class="dl-alt">or the <a data-release-asset="deb" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_amd64.deb">.deb for Debian and Ubuntu</a></p>
           </article>
         </div>
 
@@ -277,22 +289,22 @@
             <h3>Keep your shop open around the clock</h3>
             <p>Run the home version on a spare always-on computer. It connects through Tor on its own too, and Monero and Lightning are on, same as the desktop app. Each download includes a setup guide, <code>home-node.md</code>.</p>
             <ul class="dl-list">
-              <li><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/ob-node_0.1.0-alpha.24_linux-x86_64.tar.gz">Linux x86_64</a> <span>35 MB</span></li>
-              <li><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/ob-node_0.1.0-alpha.24_linux-arm64.tar.gz">Linux arm64</a> <span>36 MB</span></li>
-              <li><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/ob-node_0.1.0-alpha.24_macos-universal.tar.gz">macOS</a> <span>62 MB</span></li>
+              <li><a data-release-asset="nodeLinux" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-x86_64.tar.gz">Linux x86_64</a> <span data-release-size="nodeLinux">35 MB</span></li>
+              <li><a data-release-asset="nodeArm" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-arm64.tar.gz">Linux arm64</a> <span data-release-size="nodeArm">36 MB</span></li>
+              <li><a data-release-asset="nodeMac" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_macos-universal.tar.gz">macOS</a> <span data-release-size="nodeMac">61 MB</span></li>
             </ul>
-            <p class="dl-alt">Docker: <code>ghcr.io/openbazaar/ob-node:0.1.0-alpha.24</code></p>
+            <p class="dl-alt">Docker: <code data-release-text="docker">ghcr.io/openbazaar/ob-node:0.1.0-alpha.25</code></p>
           </article>
           <article>
             <h3>Android</h3>
             <p>Manage a shop that runs on your home computer. Installed from the file, so your phone will ask you to allow it.</p>
             <ul class="dl-list">
-              <li><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_android.apk">Download the APK</a> <span>86 MB</span></li>
-              <li><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/OpenBazaar_0.1.0-alpha.24_android.apk.sha256">APK checksum</a></li>
+              <li><a data-release-asset="apk" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_android.apk">Download the APK</a> <span data-release-size="apk">85 MB</span></li>
+              <li><a data-release-asset="apkSha" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/OpenBazaar_0.1.0-alpha.25_android.apk.sha256">APK checksum</a></li>
             </ul>
           </article>
         </div>
-        <p class="verify-line">Every file comes from the official release. Check yours against <a href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.24/SHA256SUMS">SHA256SUMS</a>, or read the <a href="https://github.com/OpenBazaar/openbazaar-rs/releases/tag/v0.1.0-alpha.24">full release notes</a>.</p>
+        <p class="verify-line">Every file comes from the official release. Check yours against <a data-release-asset="sums" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/SHA256SUMS">SHA256SUMS</a>, or read the <a data-release-link="notes" href="https://github.com/OpenBazaar/openbazaar-rs/releases/tag/v0.1.0-alpha.25">full release notes</a>.</p>
       </div>
     </section>
 
@@ -317,8 +329,8 @@
     <div class="wrap footer-grid">
       <div><a class="brand" href="#top"><img src="ob-market-logo-256.png" width="32" height="32" alt=""><span>OpenBazaar</span></a><p>Your own shop. No fees. No one to shut it down.</p></div>
       <div><h3>Use it</h3><a href="#start">Get the app</a><a href="#sell">Selling</a><a href="#buy">Buying</a><a href="#pay">Ways to pay</a><a href="#questions">Questions</a></div>
-      <div><h3>Learn more</h3><a href="howto/">How to run it</a><a href="paper/">Design paper</a><a href="paper/openbazaar.pdf">Paper as PDF</a><a href="https://github.com/OpenBazaar/openbazaar-rs/releases/tag/v0.1.0-alpha.24">Release notes</a></div>
-      <div><h3>Get involved</h3><a href="https://github.com/OpenBazaar/openbazaar-rs/issues">Feedback and issues</a><a href="https://github.com/OpenBazaar/openbazaar-rs">Source code</a><a href="https://github.com/OpenBazaar/openbazaar-rs/blob/main/LICENSE">MIT license</a></div>
+      <div><h3>Learn more</h3><a href="howto/">How to run it</a><a href="#quickstart">Quick start</a><a href="paper/">Design paper</a><a href="paper/openbazaar.pdf">Paper as PDF</a><a data-release-link="notes" href="https://github.com/OpenBazaar/openbazaar-rs/releases/tag/v0.1.0-alpha.25">Release notes</a></div>
+      <div><h3>Get involved</h3><a href="https://github.com/OpenBazaar/openbazaar-rs/issues">Feedback and issues</a><a href="https://github.com/OpenBazaar/openbazaar-rs/security/advisories/new">Security advisory</a><a href="https://github.com/OpenBazaar/openbazaar-rs">Source code</a><a href="https://github.com/OpenBazaar/openbazaar-rs/blob/main/LICENSE">MIT license</a></div>
     </div>
     <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Test version on test networks. Don’t use real money.</span><a href="#top">Back to top</a></div>
   </footer>
