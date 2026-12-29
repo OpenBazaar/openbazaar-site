@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
   <title>How to run OpenBazaar: install, Tor, Monero, Qubes</title>
-  <meta name="description" content="How to run the OpenBazaar app: install it on macOS, Windows or Linux, what Tor it uses (its own, on by default), how Monero works on Testnet4 and mainnet, and what to do on Qubes OS or minimal Linux without a keyring.">
+  <meta name="description" content="How to run the OpenBazaar app: install it on macOS, Windows or Linux, what Tor it uses (its own, on by default), how Monero, Zcash and Lightning start on mainnet, and what to do on Qubes OS or minimal Linux without a keyring.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://openbazaar.org/howto/">
   <meta property="og:title" content="How to run OpenBazaar">
-  <meta property="og:description" content="Install it, and it connects through Tor on its own. Monero is on for Testnet4 practice and off by default on mainnet. And what to do on Qubes OS when there is no keyring.">
+  <meta property="og:description" content="Install it, and it connects through Tor on its own. Monero, Zcash and Lightning start on, using public servers over Tor. And what to do on Qubes OS when there is no keyring.">
   <meta property="og:image" content="https://openbazaar.org/ob-market-logo-256.png">
   <link rel="icon" href="../ob-market-logo-256.png" type="image/png">
   <link rel="preload" href="../fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,12 +70,12 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Coins</p>
-          <h2 id="monero-heading">Monero is on for Testnet4 practice</h2>
-          <p class="section-intro">On Testnet4 the app still connects to public Monero stagenet daemons through Tor on its own. On mainnet, Monero stays off until you name a server.</p>
+          <h2 id="monero-heading">Monero, Zcash and Lightning start on</h2>
+          <p class="section-intro">On mainnet the app uses public servers over Tor. There is no server to set up. Turn a coin off in Settings, then Coins.</p>
         </div>
         <div class="prose">
-          <p>A shop that accepts Monero can be paid once that rail is on. It’s direct pay, without escrow, and the first sync can take a while.</p>
-          <p>To turn Monero on for mainnet, or to use your own server on Testnet4, write its URL on one line in a file named <code>xmr-daemon</code> in the app’s data folder and restart the app. Zcash works the same way: on Testnet4 a <code>zec-indexer</code> file overrides the built-in test server, and on mainnet Zcash stays off until that file names an indexer.</p>
+          <p>A shop that accepts Monero can be paid directly, without escrow, and the first sync can take a while. Zcash and Lightning work the same way: the node starts them on mainnet, and a shop chooses whether to accept them.</p>
+          <p>On Testnet4, Monero uses stagenet, Zcash uses a test indexer, and Lightning uses Mutinynet. Those test coins have no value. A public shop on mainnet is discoverable for free. There is no listing fee.</p>
           <p>The app’s data folder is <code>~/.local/share/app.openbazaar.desktop</code> on Linux, <code>~/Library/Application Support/app.openbazaar.desktop</code> on macOS, and <code>%APPDATA%\app.openbazaar.desktop</code> on Windows.</p>
         </div>
       </div>

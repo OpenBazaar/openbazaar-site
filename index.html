@@ -114,7 +114,7 @@
           </li>
           <li>
             <h3>Pay</h3>
-            <p>Pay with Bitcoin from the app wallet or any Bitcoin wallet. The payment goes to the seller.</p>
+            <p>Pay with a coin the shop accepts, from the app wallet or another wallet. The payment goes to the seller.</p>
           </li>
           <li>
             <h3>Ship</h3>
@@ -153,7 +153,7 @@
           <p class="eyebrow">Ways to pay</p>
           <h2 id="pay-heading">What you can pay with</h2>
           <p class="section-intro">Sellers can show prices in dollars, euros, pounds or yen. That’s the price tag. The buyer pays the matching amount in a coin the shop accepts, worked out when the order is placed. On mainnet, wallet balances can show those currencies beside Bitcoin.</p>
-          <p class="pay-note">Bitcoin is the default payment on mainnet. Lightning, Monero and Zcash stay off in the desktop app and home node unless you turn them on. On Testnet4 those rails stay available for practice. Moderated escrow is Testnet4 only.</p>
+          <p class="pay-note">Bitcoin, Lightning, Monero and Zcash start on in the desktop app and home node. They use public servers over Tor, and you can turn a coin off in Settings, then Coins. A shop chooses which of those coins it accepts. Moderated escrow is Testnet4 only.</p>
         </div>
         <ul class="coins">
           <li>
@@ -162,19 +162,19 @@
             <p class="coin-meta">Bitcoin mainnet · Direct pay · Escrow on Testnet4 only</p>
           </li>
           <li>
-            <div class="coin-head"><h3>Zcash</h3><span class="coin-status is-trial">Off by default on mainnet</span></div>
-            <p>A privacy-focused coin. The desktop app leaves it off on mainnet. On Testnet4, shops can switch it on and buyers pay the order’s QR code from any Zcash wallet. Some shops on <a href="https://shop.openbazaar.org">shop.openbazaar.org</a> may accept it when the seller has turned it on.</p>
-            <p class="coin-meta">Practice on Testnet4 · No escrow · Direct pay</p>
+            <div class="coin-head"><h3>Zcash</h3><span class="coin-status is-ready">In the app</span></div>
+            <p>A privacy-focused coin. On mainnet the app uses public Zcash indexers over Tor, with no server to set up. A shop can accept it, and buyers pay the order’s shielded address from a Zcash wallet. There is no escrow. Some shops on <a href="https://shop.openbazaar.org">shop.openbazaar.org</a> accept it when the seller has turned it on.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
           <li>
-            <div class="coin-head"><h3>Monero</h3><span class="coin-status is-trial">Off by default on mainnet</span></div>
-            <p>A privacy-focused coin. On mainnet the desktop app and home node leave it off until you name a Monero server. On Testnet4 it is on, and the app connects through Tor on its own. There’s no escrow, and the first sync can take a while.</p>
-            <p class="coin-meta">Practice on Testnet4 · No escrow</p>
+            <div class="coin-head"><h3>Monero</h3><span class="coin-status is-ready">In the app</span></div>
+            <p>A privacy-focused coin. On mainnet the desktop app and home node use public Monero daemons over Tor, with no server to set up. A shop can accept it. There is no escrow, and the first sync can take a while.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
           <li>
-            <div class="coin-head"><h3>Lightning</h3><span class="coin-status is-trial">Off by default on mainnet</span></div>
-            <p>On mainnet the desktop app leaves Lightning off. A home node can run it only with Tor and an LSP you name. On Testnet4 it uses Mutinynet, a test network separate from Bitcoin testnet4. There’s no escrow.</p>
-            <p class="coin-meta">Practice on Testnet4 · Mutinynet · No escrow</p>
+            <div class="coin-head"><h3>Lightning</h3><span class="coin-status is-ready">In the app</span></div>
+            <p>On mainnet the app starts Lightning over Tor and uses a public Lightning provider, with no extra setup. A shop can accept it. On Testnet4 it uses Mutinynet, a test network separate from Bitcoin testnet4. There is no escrow.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
         </ul>
       </div>
@@ -197,7 +197,7 @@
           </details>
           <details>
             <summary>How will buyers find my shop?</summary>
-            <p>Buyers browse and search the marketplace inside the app, and can follow a shop directly. There are no ads or promoted listings, so early on your best customers are the ones you bring.</p>
+            <p>Buyers browse and search the marketplace inside the app, and can follow a shop directly. A public shop on mainnet is discoverable for free. There is no listing fee. There are no ads or promoted listings, so early on your best customers are the ones you bring.</p>
           </details>
           <details>
             <summary>Does my computer have to stay on?</summary>
@@ -217,7 +217,7 @@
           </details>
           <details>
             <summary>Can I send coins to another wallet?</summary>
-            <p>Yes. In the wallet, Send moves Bitcoin to an address you paste. On mainnet that is real bitcoin. Monero, Lightning and Zcash sends work when those rails are on, which on mainnet means you turned them on. A send asks for your wallet password again.</p>
+            <p>Yes. In the wallet, Send moves Bitcoin to an address you paste. On mainnet that is real bitcoin. Monero, Lightning and Zcash sends work while those coins are on. Turn a coin off in Settings, then Coins. A send asks for your wallet password again.</p>
           </details>
         </div>
       </div>
@@ -288,7 +288,7 @@
         <div class="release-extras">
           <article>
             <h3>Keep your shop open around the clock</h3>
-            <p>Run the home version on a spare always-on computer. It connects through Tor on its own too, and starts on Bitcoin mainnet. Monero and Lightning stay off until you turn them on. Each download includes a setup guide, <code>home-node.md</code>.</p>
+            <p>Run the home version on a spare always-on computer. It connects through Tor on its own too, and starts on Bitcoin mainnet. Lightning, Monero and Zcash start on as well, using public servers over Tor. Each download includes a setup guide, <code>home-node.md</code>.</p>
             <ul class="dl-list">
               <li><a data-release-asset="nodeLinux" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-x86_64.tar.gz">Linux x86_64</a> <span data-release-size="nodeLinux">35 MB</span></li>
               <li><a data-release-asset="nodeArm" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-arm64.tar.gz">Linux arm64</a> <span data-release-size="nodeArm">36 MB</span></li>

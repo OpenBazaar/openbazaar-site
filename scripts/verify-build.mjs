@@ -19,6 +19,9 @@ for (const phrase of [
   'shop.openbazaar.org',
   'in-app updater',
   'testnet4/faucet',
+  'Settings, then Coins',
+  'discoverable for free',
+  'public servers over Tor',
 ]) {
   if (!pages.includes(phrase)) throw new Error(`Built pages are missing: ${phrase}`);
 }
@@ -28,6 +31,16 @@ for (const stale of [
   'Test coins only',
   'Try it today, with test coins',
   'test coins with no value, so nothing bought or sold is real yet',
+  'Off by default on mainnet',
+  'off by default on mainnet',
+  'stay off in the desktop app',
+  'until you name a server',
+  'until you name a Monero server',
+  'Monero stays off',
+  'Zcash stays off',
+  'leaves Lightning off',
+  'Monero is on for Testnet4 practice',
+  'until you turn them on',
 ]) {
   if (pages.includes(stale)) throw new Error(`Built pages still say: ${stale}`);
 }
