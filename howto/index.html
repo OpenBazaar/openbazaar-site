@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
   <title>How to run OpenBazaar: install, Tor, Monero, Qubes</title>
-  <meta name="description" content="How to run the OpenBazaar app: install it on macOS, Windows or Linux, what Tor it uses (its own, on by default), how Monero is already on, and what to do on Qubes OS or minimal Linux without a keyring.">
+  <meta name="description" content="How to run the OpenBazaar app: install it on macOS, Windows or Linux, what Tor it uses (its own, on by default), how Monero, Zcash and Lightning start on mainnet, and what to do on Qubes OS or minimal Linux without a keyring.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://openbazaar.org/howto/">
   <meta property="og:title" content="How to run OpenBazaar">
-  <meta property="og:description" content="Install it, and it connects through Tor on its own. Monero is already on. And what to do on Qubes OS when there is no keyring.">
+  <meta property="og:description" content="Install it, and it connects through Tor on its own. Monero, Zcash and Lightning start on, using public servers over Tor. And what to do on Qubes OS when there is no keyring.">
   <meta property="og:image" content="https://openbazaar.org/ob-market-logo-256.png">
   <link rel="icon" href="../ob-market-logo-256.png" type="image/png">
   <link rel="preload" href="../fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,7 +48,7 @@
           <p><strong>Linux</strong>: the <code>.AppImage</code> (make it executable with <code>chmod +x</code> first), or the <code>.deb</code> for Debian and Ubuntu.</p>
           <p>To keep a shop open around the clock, run the home version on a spare always-on computer instead, and manage it from your laptop or Android phone. Each download includes its setup guide, <code>home-node.md</code>.</p>
         </div>
-        <p class="notice" role="note"><strong>Test coins only</strong> This is an early test version on test networks, where coins are free and worth nothing. Don’t send it real money. Every download and its checksum is on the <a href="../#start">downloads section</a> of the homepage.</p>
+        <p class="notice" role="note"><strong>Alpha on mainnet</strong> Alpha.26 starts on Bitcoin mainnet and uses real funds. Back up your recovery phrase before you receive anything. To practice with free test coins, open Settings, then Bitcoin, then Bitcoin network, and switch to Testnet4. If you are on alpha.24 or alpha.25, download alpha.26 from the homepage. The in-app updater in those versions was broken. Every download and its checksum is on the <a href="../#start">downloads section</a> of the homepage.</p>
       </div>
     </section>
 
@@ -70,12 +70,12 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Coins</p>
-          <h2 id="monero-heading">Monero is already on</h2>
-          <p class="section-intro">Since alpha 4 there is nothing to set up: the app connects to public Monero daemons through Tor on its own. In these test builds that’s Monero’s stagenet, so the coins are worthless on purpose.</p>
+          <h2 id="monero-heading">Monero, Zcash and Lightning start on</h2>
+          <p class="section-intro">On mainnet the app uses public servers over Tor. There is no server to set up. Turn a coin off in Settings, then Coins.</p>
         </div>
         <div class="prose">
-          <p>A shop that accepts Monero can be paid as soon as the app runs. It’s direct pay, without escrow, and the first sync can take a while.</p>
-          <p>To use your own Monero server instead, write its URL on one line in a file named <code>xmr-daemon</code> in the app’s data folder and restart the app. Zcash works the same way: a <code>zec-indexer</code> file overrides the built-in test server.</p>
+          <p>A shop that accepts Monero can be paid directly, without escrow, and the first sync can take a while. Zcash and Lightning work the same way: the node starts them on mainnet, and a shop chooses whether to accept them.</p>
+          <p>On Testnet4, Monero uses stagenet, Zcash uses a test indexer, and Lightning uses Mutinynet. Those test coins have no value. A public shop on mainnet is discoverable for free. There is no listing fee.</p>
           <p>The app’s data folder is <code>~/.local/share/app.openbazaar.desktop</code> on Linux, <code>~/Library/Application Support/app.openbazaar.desktop</code> on macOS, and <code>%APPDATA%\app.openbazaar.desktop</code> on Windows.</p>
         </div>
       </div>
@@ -91,14 +91,14 @@
         <div class="prose">
           <p>A plain Fedora or Debian qube usually runs no Secret Service, and versions up to alpha 4 quit right at startup there, with the reason written only to the node’s log. From alpha 5 the app says what happened and offers to keep the key in a file in its data folder instead, readable only by your user. It remembers the choice, so it asks once.</p>
           <p>On an older build, install and start <code>gnome-keyring</code> in the template, or just update: <span data-release-text="short">alpha 25</span> is on the <a href="../#start">downloads</a>.</p>
-          <p>When a start fails for any reason, the “why” is the last <code>ob-node:</code> line of <code>testnet4/node.log</code> in the app’s data folder. The log stays on your machine; nothing is reported anywhere, so include that line when you file an issue.</p>
+          <p>When a start fails for any reason, the “why” is the last <code>ob-node:</code> line of <code>mainnet/node.log</code> in the app’s data folder. On Testnet4 the same line is in <code>testnet4/node.log</code>. The log stays on your machine; nothing is reported anywhere, so include that line when you file an issue.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Test version on test networks. Don’t use real money.</span><a href="../">Back to the homepage</a></div>
+    <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Alpha on mainnet. Real funds. Back up your recovery phrase.</span><a href="../">Back to the homepage</a></div>
   </footer>
 </body>
 </html>

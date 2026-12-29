@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
   <title>OpenBazaar: your own shop, no fees, no one to shut it down</title>
-  <meta name="description" content="OpenBazaar is a free app for selling from your own storefront and buying directly from independent sellers. No platform fees, no account to suspend, and escrow that holds the buyer’s payment until the order arrives. Pay with Bitcoin, Lightning, Monero, or experimental Zcash, on test networks only. Don’t use real money.">
+  <meta name="description" content="OpenBazaar is a free app for selling from your own storefront and buying directly from independent sellers. No platform fees and no account to suspend. Alpha.26 is an alpha on Bitcoin mainnet and uses real funds. Back up your recovery phrase before you receive anything.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://openbazaar.org/">
   <meta property="og:title" content="OpenBazaar: your own shop, no fees, no one to shut it down">
-  <meta property="og:description" content="Sell from your own storefront and buy directly from independent sellers. No platform fees. Payment held until the order arrives. Pay with Bitcoin, Lightning, Monero, or experimental Zcash, on test networks only. Don’t use real money.">
+  <meta property="og:description" content="Sell from your own storefront and buy directly from independent sellers. No platform fees. Alpha.26 is an alpha on Bitcoin mainnet and uses real funds. Back up your recovery phrase before you receive anything.">
   <meta property="og:image" content="https://openbazaar.org/ob-market-logo-256.png">
   <link rel="icon" href="ob-market-logo-256.png" type="image/png">
   <link rel="preload" href="fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,12 +39,12 @@
       <div class="hero-layout wrap">
         <div class="hero-copy">
           <h1 id="hero-heading">Your own shop. No fees. No one to shut it&nbsp;down.</h1>
-          <p class="hero-lede">OpenBazaar is a free app for selling from your own storefront and buying straight from independent sellers. Pay with Bitcoin, and with escrow your payment is held until the order arrives.</p>
+          <p class="hero-lede">OpenBazaar is a free app for selling from your own storefront and buying straight from independent sellers. Pay with Bitcoin. Buyers can also browse and order at <a href="https://shop.openbazaar.org">shop.openbazaar.org</a>.</p>
           <div class="actions">
-            <a class="button" href="#start">Open a test shop</a>
+            <a class="button" href="#start">Get the app</a>
             <a class="button button-quiet" href="#buy">How buying works</a>
           </div>
-          <p class="status-note"><span class="status-dot" aria-hidden="true"></span><span><strong>Early test version.</strong> It runs on test coins with no value, so nothing bought or sold is real yet. <a href="#ready">What that means</a></span></p>
+          <p class="status-note"><span class="status-dot" aria-hidden="true"></span><span><strong>Alpha on mainnet.</strong> Alpha.26 uses real bitcoin. Back up your recovery phrase before you receive funds. <a href="#ready">What that means</a></span></p>
         </div>
         <figure class="shot shot-hero">
           <a class="shot-frame shot-frame-bare" href="assets/marketplace.jpg"><span class="shot-screen"><img src="assets/marketplace.jpg" width="1600" height="900" alt="The OpenBazaar desktop app on mainnet showing the marketplace grid with Capsule 01 merch and independent goods priced in sats and dollars, beside a persistent chat panel with encrypted peer threads over Tor." fetchpriority="high"></span></a>
@@ -104,8 +104,8 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">For buyers</p>
-          <h2 id="buy-heading">Your money waits until it arrives</h2>
-          <p class="section-intro">You buy straight from the seller, and the whole price goes to them. Your protection comes from how the payment works, not from a company deciding to take your side.</p>
+          <h2 id="buy-heading">You pay the seller directly</h2>
+          <p class="section-intro">You buy straight from the seller, and the whole price goes to them. On mainnet the payment is not held in escrow. Browse current listings at <a href="https://shop.openbazaar.org">shop.openbazaar.org</a>, or shop inside the app.</p>
         </div>
         <ol class="steps">
           <li>
@@ -114,7 +114,7 @@
           </li>
           <li>
             <h3>Pay</h3>
-            <p>Pay with Bitcoin and choose escrow. The payment is locked, so neither side can take it.</p>
+            <p>Pay with a coin the shop accepts, from the app wallet or another wallet. The payment goes to the seller.</p>
           </li>
           <li>
             <h3>Ship</h3>
@@ -122,7 +122,7 @@
           </li>
           <li>
             <h3>Confirm</h3>
-            <p>Confirm it arrived to pay the seller. Then leave a review, which only buyers can write.</p>
+            <p>Confirm it arrived. Then leave a review, which only buyers can write.</p>
           </li>
         </ol>
 
@@ -131,18 +131,18 @@
           <dl>
             <div>
               <dt>It never arrives, or isn’t as described</dt>
-              <dd>Open a dispute and pay the moderator’s filing fee, which is paid separately and never comes out of the escrow. The moderator you picked at checkout then decides between the two outcomes agreed up front: your money back, or paid to the seller.</dd>
+              <dd>On mainnet the seller already has the payment. Message them from the order and keep the details. There is no moderator hold and no automatic refund.</dd>
             </div>
             <div>
               <dt>The seller goes silent</dt>
-              <dd>If they never ship and nobody acts, your payment comes back to you after the time agreed at checkout.</dd>
+              <dd>A direct payment does not come back on its own. Treat every mainnet order as real money.</dd>
             </div>
             <div>
-              <dt>The buyer never confirms</dt>
-              <dd>Sellers can open a dispute too, so a buyer who has the goods can’t simply sit on the money.</dd>
+              <dt>You want to practice first</dt>
+              <dd>Switch to Testnet4 in Settings, under Bitcoin, then Bitcoin network. Moderated escrow still runs there with test coins that have no value.</dd>
             </div>
           </dl>
-          <p class="trouble-note">The moderator can’t take the money, change the amounts or pay anyone else, and their fee is set in advance. Escrow works on the test network today and stays off for real bitcoin until it has had an outside review. Paying a seller directly is quicker, but has none of this protection.</p>
+          <p class="trouble-note">Moderated escrow stays off for real bitcoin until it has had an outside review. On mainnet, pay only what you can afford to send straight to the seller.</p>
         </div>
       </div>
     </section>
@@ -152,29 +152,29 @@
         <div class="section-head">
           <p class="eyebrow">Ways to pay</p>
           <h2 id="pay-heading">What you can pay with</h2>
-          <p class="section-intro">Sellers can show prices in dollars, euros, pounds or yen. That’s the price tag. The buyer pays the matching amount in a coin the shop accepts, worked out when the order is placed. Wallet balances can show the same currencies beside Bitcoin, Lightning and Monero, labelled “at mainnet price · test coins, no value”.</p>
-          <p class="pay-note">Only Bitcoin payments can use escrow. With any other coin you pay the seller directly, without that protection. There’s no card, PayPal or bank transfer. These are test coins only.</p>
+          <p class="section-intro">Sellers can show prices in dollars, euros, pounds or yen. That’s the price tag. The buyer pays the matching amount in a coin the shop accepts, worked out when the order is placed. On mainnet, wallet balances can show those currencies beside Bitcoin.</p>
+          <p class="pay-note">Bitcoin, Lightning, Monero and Zcash start on in the desktop app and home node. They use public servers over Tor, and you can turn a coin off in Settings, then Coins. A shop chooses which of those coins it accepts. Moderated escrow is Testnet4 only.</p>
         </div>
         <ul class="coins">
           <li>
             <div class="coin-head"><h3>Bitcoin</h3><span class="coin-status is-ready">In the app</span></div>
-            <p>Pay from the wallet built into the app or from any Bitcoin wallet. It’s the only coin that can use escrow. The first scan can take a while.</p>
-            <p class="coin-meta">Bitcoin testnet4 · Escrow available</p>
+            <p>Pay from the wallet built into the app or from any Bitcoin wallet. Alpha.26 starts on mainnet, so this is real bitcoin. The first scan can take a while. Back up your recovery phrase before you receive funds.</p>
+            <p class="coin-meta">Bitcoin mainnet · Direct pay · Escrow on Testnet4 only</p>
           </li>
           <li>
-            <div class="coin-head"><h3>Zcash</h3><span class="coin-status is-trial">In the app, experimental</span></div>
-            <p>A privacy-focused coin. Shops can switch it on, and buyers pay the order’s QR code from any Zcash wallet. The app can pay an order from its own wallet too. Sending Zcash to an address you choose isn’t in yet.</p>
-            <p class="coin-meta">Zcash test network · No escrow · Direct pay</p>
+            <div class="coin-head"><h3>Zcash</h3><span class="coin-status is-ready">In the app</span></div>
+            <p>A privacy-focused coin. On mainnet the app uses public Zcash indexers over Tor, with no server to set up. A shop can accept it, and buyers pay the order’s shielded address from a Zcash wallet. There is no escrow. Some shops on <a href="https://shop.openbazaar.org">shop.openbazaar.org</a> accept it when the seller has turned it on.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
           <li>
             <div class="coin-head"><h3>Monero</h3><span class="coin-status is-ready">In the app</span></div>
-            <p>A privacy-focused coin, on in the desktop app and the home node. The app connects through Tor on its own, so you don’t set up a Monero server or install Tor. There’s no escrow, and the first sync can take a while. Incoming Monero shows up as unconfirmed right away, and only counts toward your balance or an order once it confirms.</p>
-            <p class="coin-meta">Monero test network · No escrow</p>
+            <p>A privacy-focused coin. On mainnet the desktop app and home node use public Monero daemons over Tor, with no server to set up. A shop can accept it. There is no escrow, and the first sync can take a while.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
           <li>
             <div class="coin-head"><h3>Lightning</h3><span class="coin-status is-ready">In the app</span></div>
-            <p>On in the desktop app and the home node. It uses Mutinynet, a test network separate from this app’s Bitcoin. There’s no escrow. The app opens a channel when someone pays.</p>
-            <p class="coin-meta">Mutinynet · Not Bitcoin testnet4 · No escrow</p>
+            <p>On mainnet the app starts Lightning over Tor and uses a public Lightning provider, with no extra setup. A shop can accept it. On Testnet4 it uses Mutinynet, a test network separate from Bitcoin testnet4. There is no escrow.</p>
+            <p class="coin-meta">Mainnet · Direct pay · No escrow</p>
           </li>
         </ul>
       </div>
@@ -189,15 +189,15 @@
         <div class="faq">
           <details id="ready" open>
             <summary>Can I use it for real sales today?</summary>
-            <p>No. This is an early test version (<span data-release-text="short">alpha 25</span>) that runs on test networks, where coins are free and worth nothing. Set up a shop, place test orders and tell us what’s missing, but don’t send it real money. The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate, so SmartScreen may warn you; the download section explains how to open it.</p>
+            <p>Yes, with care. Alpha.26 is an alpha on Bitcoin mainnet and uses real funds. Back up your recovery phrase before you receive anything. Moderated escrow is not available on mainnet. If you want to practice first, switch to Testnet4 in Settings, under Bitcoin, then Bitcoin network, and use free test coins. Anyone on alpha.24 or alpha.25 should download alpha.26 from this page. The in-app updater in those versions was broken. The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate, so SmartScreen may warn you; the download section explains how to open it.</p>
           </details>
           <details>
             <summary>Who else is on it?</summary>
-            <p>Very few people so far: three demo shops so you can try a whole order, plus shops opened by other early testers. Open one now and you’re among the first, and what you ask for shapes what gets built.</p>
+            <p>Shops are starting to appear. Browse current listings at <a href="https://shop.openbazaar.org">shop.openbazaar.org</a>. On Testnet4 the app still includes demo shops for practice orders. Open a shop now and you’re among the first, and what you ask for shapes what gets built.</p>
           </details>
           <details>
             <summary>How will buyers find my shop?</summary>
-            <p>Buyers browse and search the marketplace inside the app, and can follow a shop directly. There are no ads or promoted listings, so early on your best customers are the ones you bring.</p>
+            <p>Buyers browse and search the marketplace inside the app, and can follow a shop directly. A public shop on mainnet is discoverable for free. There is no listing fee. There are no ads or promoted listings, so early on your best customers are the ones you bring.</p>
           </details>
           <details>
             <summary>Does my computer have to stay on?</summary>
@@ -209,7 +209,7 @@
           </details>
           <details>
             <summary>What if I lose my computer?</summary>
-            <p>Your shop and wallet come from a set of recovery words, not a company account. Write them down and keep them safe. Nobody can reset them for you.</p>
+            <p>Your shop and wallet come from a recovery phrase, not a company account. Write the words down and keep them safe before you receive funds. Nobody can reset them for you.</p>
           </details>
           <details>
             <summary>Is there a phone app?</summary>
@@ -217,7 +217,7 @@
           </details>
           <details>
             <summary>Can I send coins to another wallet?</summary>
-            <p>Yes. In the wallet, Send moves Bitcoin or Monero to an address you paste. Lightning has Pay invoice for an invoice you paste, and Withdraw for its on-chain balance, which is Mutinynet and separate from the Bitcoin wallet. Zcash can pay an order from the app; sending it to an address you choose isn’t in yet. A send asks for your wallet password again. These are still test coins.</p>
+            <p>Yes. In the wallet, Send moves Bitcoin to an address you paste. On mainnet that is real bitcoin. Monero, Lightning and Zcash sends work while those coins are on. Turn a coin off in Settings, then Coins. A send asks for your wallet password again.</p>
           </details>
         </div>
       </div>
@@ -227,14 +227,14 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Version <span data-release-text="long">0.1.0 alpha 25</span></p>
-          <h2 id="start-heading">Try it today, with test coins</h2>
-          <p class="section-intro">One app does everything, with no sign-up. Open it and your shop is open, quit and it closes. The app connects through Tor on its own; you don’t install Tor.</p>
+          <h2 id="start-heading">Install alpha.26 and back up your phrase</h2>
+          <p class="section-intro">One app does everything, with no sign-up. Open it and your shop is open, quit and it closes. The app connects through Tor on its own; you don’t install Tor. Alpha.26 starts on Bitcoin mainnet and uses real funds.</p>
         </div>
         <div class="paths">
           <article>
             <h3>Open a shop</h3>
             <ol>
-              <li>Install the app and set a wallet password.</li>
+              <li>Install the app, set a wallet password, and write down the recovery phrase.</li>
               <li>Choose “Sell” and add your shop’s name, logo and policies.</li>
               <li>List something with photos and a price.</li>
             </ol>
@@ -242,26 +242,27 @@
           <article>
             <h3>Try buying</h3>
             <ol>
-              <li>Install the app, set a wallet password and choose “Shop”.</li>
-              <li>Get free test coins from a testnet4 faucet and send them to the app’s wallet.</li>
-              <li>Place a test order from one of the demo shops.</li>
+              <li>Install the app, set a wallet password, write down the recovery phrase, and choose “Shop”.</li>
+              <li>Browse <a href="https://shop.openbazaar.org">shop.openbazaar.org</a> or the in-app marketplace, then fund the wallet with bitcoin you already hold.</li>
+              <li>Place the order and pay the seller. To practice with free test coins first, use the quick start below.</li>
             </ol>
           </article>
         </div>
 
         <div class="quickstart" id="quickstart">
-          <h3>Quick start for testers</h3>
+          <h3>Quick start</h3>
           <ol>
-            <li><span>Install the app, set a wallet password, and choose “Shop”.</span></li>
-            <li><span>Open Wallet, then Receive bitcoin, and copy the address. Testnet4 addresses start with <code>tb1</code>.</span></li>
+            <li><span>Install the app, set a wallet password, and write down the recovery phrase before you receive anything. Alpha.26 is an alpha on mainnet and uses real funds.</span></li>
+            <li><span>If you are on alpha.24 or alpha.25, download alpha.26 from this page. The in-app updater in those versions was broken.</span></li>
+            <li><span>To practice first, open Settings, then Bitcoin, then Bitcoin network, and switch to Testnet4. The node restarts on test coins.</span></li>
+            <li><span>On Testnet4, open Wallet, then Receive bitcoin, and copy the address. Testnet4 addresses start with <code>tb1</code>.</span></li>
             <li><span>Paste that address into a faucet and request coins: <a href="https://mempool.space/testnet4/faucet">mempool.space</a>, <a href="https://testnet4.info/">testnet4.info</a>, <a href="https://eternitybits.com/faucet/">EternityBits</a>, or <a href="https://bitcoinfaucet.uo1.net/">uo1.net</a>. These coins have no value.</span></li>
-            <li><span>Wait until the wallet shows a balance. The first scan can take a while.</span></li>
-            <li><span>Open a demo shop, place a test order, and pay from the app wallet.</span></li>
+            <li><span>Wait until the wallet shows a balance, then place a test order from a demo shop. For a real order, switch back to Mainnet, fund the wallet, and buy in the app or at <a href="https://shop.openbazaar.org">shop.openbazaar.org</a>.</span></li>
           </ol>
           <p>Report bugs on <a href="https://github.com/OpenBazaar/openbazaar-rs/issues">GitHub issues</a>. Report security issues privately with a <a href="https://github.com/OpenBazaar/openbazaar-rs/security/advisories/new">security advisory</a>.</p>
         </div>
 
-        <p id="release-notes" class="notice" role="note"><strong>Your computer may warn you the first time</strong> The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate: when SmartScreen says it protected your PC, choose “More info”, then “Run anyway”. On Linux, make the AppImage executable with <code>chmod +x</code> first. Older builds, before alpha 15, may not open on macOS; if the dialog says the app is damaged, run <code>xattr -cr /Applications/OpenBazaar.app</code> in Terminal, then open the app normally.</p>
+        <p id="release-notes" class="notice" role="note"><strong>Your computer may warn you the first time</strong> The Mac app is signed and notarized by Apple, so it opens normally. The Windows installer isn’t signed with a developer certificate: when SmartScreen says it protected your PC, choose “More info”, then “Run anyway”. On Linux, make the AppImage executable with <code>chmod +x</code> first. Older builds, before alpha 15, may not open on macOS; if the dialog says the app is damaged, run <code>xattr -cr /Applications/OpenBazaar.app</code> in Terminal, then open the app normally. If you already have alpha.24 or alpha.25, download this release yourself. The in-app updater in those versions was broken.</p>
 
         <div class="release-table" aria-label="Downloads">
           <article class="release-row">
@@ -287,7 +288,7 @@
         <div class="release-extras">
           <article>
             <h3>Keep your shop open around the clock</h3>
-            <p>Run the home version on a spare always-on computer. It connects through Tor on its own too, and Monero and Lightning are on, same as the desktop app. Each download includes a setup guide, <code>home-node.md</code>.</p>
+            <p>Run the home version on a spare always-on computer. It connects through Tor on its own too, and starts on Bitcoin mainnet. Lightning, Monero and Zcash start on as well, using public servers over Tor. Each download includes a setup guide, <code>home-node.md</code>.</p>
             <ul class="dl-list">
               <li><a data-release-asset="nodeLinux" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-x86_64.tar.gz">Linux x86_64</a> <span data-release-size="nodeLinux">35 MB</span></li>
               <li><a data-release-asset="nodeArm" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.25/ob-node_0.1.0-alpha.25_linux-arm64.tar.gz">Linux arm64</a> <span data-release-size="nodeArm">36 MB</span></li>
@@ -328,11 +329,11 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="brand" href="#top"><img src="ob-market-logo-256.png" width="32" height="32" alt=""><span>OpenBazaar</span></a><p>Your own shop. No fees. No one to shut it down.</p></div>
-      <div><h3>Use it</h3><a href="#start">Get the app</a><a href="#sell">Selling</a><a href="#buy">Buying</a><a href="#pay">Ways to pay</a><a href="#questions">Questions</a></div>
+      <div><h3>Use it</h3><a href="#start">Get the app</a><a href="https://shop.openbazaar.org">Shop</a><a href="#sell">Selling</a><a href="#buy">Buying</a><a href="#pay">Ways to pay</a><a href="#questions">Questions</a></div>
       <div><h3>Learn more</h3><a href="howto/">How to run it</a><a href="#quickstart">Quick start</a><a href="paper/">Design paper</a><a href="paper/openbazaar.pdf">Paper as PDF</a><a data-release-link="notes" href="https://github.com/OpenBazaar/openbazaar-rs/releases/tag/v0.1.0-alpha.25">Release notes</a></div>
       <div><h3>Get involved</h3><a href="https://github.com/OpenBazaar/openbazaar-rs/issues">Feedback and issues</a><a href="https://github.com/OpenBazaar/openbazaar-rs/security/advisories/new">Security advisory</a><a href="https://github.com/OpenBazaar/openbazaar-rs">Source code</a><a href="https://github.com/OpenBazaar/openbazaar-rs/blob/main/LICENSE">MIT license</a></div>
     </div>
-    <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Test version on test networks. Don’t use real money.</span><a href="#top">Back to top</a></div>
+    <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Alpha on mainnet. Real funds. Back up your recovery phrase.</span><a href="#top">Back to top</a></div>
   </footer>
 </body>
 </html>
