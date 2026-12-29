@@ -9,8 +9,27 @@ const howto = readFileSync(join(dist, 'howto/index.html'), 'utf8');
 const release = JSON.parse(readFileSync(join(dist, 'release.json'), 'utf8'));
 
 const pages = `${index}\n${howto}`;
-if (pages.includes('alpha.24') || pages.includes('alpha 24')) {
-  throw new Error('Built pages still mention alpha.24');
+if (pages.includes('\u2014') || pages.includes('\u2013')) {
+  throw new Error('Built pages contain an em dash or en dash');
+}
+for (const phrase of [
+  'Alpha.26 is an alpha on Bitcoin mainnet',
+  'recovery phrase',
+  'Bitcoin network',
+  'shop.openbazaar.org',
+  'in-app updater',
+  'testnet4/faucet',
+]) {
+  if (!pages.includes(phrase)) throw new Error(`Built pages are missing: ${phrase}`);
+}
+for (const stale of [
+  'test networks only',
+  'Don’t use real money',
+  'Test coins only',
+  'Try it today, with test coins',
+  'test coins with no value, so nothing bought or sold is real yet',
+]) {
+  if (pages.includes(stale)) throw new Error(`Built pages still say: ${stale}`);
 }
 if (!pages.includes(release.version) || !pages.includes(release.shortLabel)) {
   throw new Error(`Built pages do not show ${release.tag}`);
