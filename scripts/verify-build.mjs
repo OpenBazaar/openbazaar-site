@@ -8,7 +8,9 @@ const index = readFileSync(join(dist, 'index.html'), 'utf8');
 const howto = readFileSync(join(dist, 'howto/index.html'), 'utf8');
 const release = JSON.parse(readFileSync(join(dist, 'release.json'), 'utf8'));
 
-const pages = `${index}\n${howto}`;
+const sell = readFileSync(join(dist, 'sell/index.html'), 'utf8');
+const pages = `${index}\n${howto}\n${sell}`;
+if (!index.includes('href="/sell/"')) throw new Error('Homepage is missing the seller page link');
 if (pages.includes('\u2014') || pages.includes('\u2013')) {
   throw new Error('Built pages contain an em dash or en dash');
 }

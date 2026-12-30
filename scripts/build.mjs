@@ -11,6 +11,7 @@ const COPY = [
   'fonts',
   'howto',
   'paper',
+  'sell',
   'index.html',
   'styles.css',
   'site.js',
