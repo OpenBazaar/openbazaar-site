@@ -327,3 +327,14 @@ document.addEventListener('click', trackDownload, true);
 document.addEventListener('auxclick', trackDownload, true);
 
 renderImages();
+
+// Clear a field's validation message as soon as the visitor corrects that field.
+for (const [field, error] of [
+  ['listing-title', 'listing-title'], ['category', 'category'], ['price', 'price'],
+]) {
+  for (const type of ['input', 'change']) {
+    $(field).addEventListener(type, () => {
+      setError(error, '');
+    });
+  }
+}

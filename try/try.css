@@ -82,3 +82,9 @@
   .shop-bar, .shop-content { padding: 16px; }
   .shop-store-head h3 { font-size: 26px; }
 }
+
+.shop-grid { grid-template-columns: minmax(0, 300px); }
+@media (max-width: 600px) {
+  .shop-grid { grid-template-columns: minmax(0, 1fr); }
+  .try-progress li { font-size: 10px; letter-spacing: -0.02em; }
+}
