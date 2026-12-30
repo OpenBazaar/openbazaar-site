@@ -84,3 +84,18 @@ Required environment variables for Preview and Production:
 The form rejects submissions that fill its hidden honeypot and allows 10 valid
 submissions per IP address per hour. Rate-limit records contain only a keyed hash
 of the IP address, change each hour, and expire automatically after at least one day.
+
+## Store setup simulator
+
+/try/ lets visitors try the seller setup steps entirely in their browser.
+Store details and images are not uploaded or saved. The download button uses
+the same release data as the rest of the site.
+
+The page sends only the aggregate events started, finished, and
+downloadClicked to POST /api/simulator-counts. Counts are stored in one
+private object, separately for each environment, in the same Vercel Blob store
+as seller interest submissions. The endpoint allows 60 events per minute across
+all visitors and stores no IP addresses or per-user data.
+
+Read the counts with GET /api/simulator-counts and
+Authorization: Bearer <SELL_INTEREST_ADMIN_TOKEN>.

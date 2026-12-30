@@ -12,6 +12,7 @@ const COPY = [
   'howto',
   'paper',
   'sell',
+  'try',
   'index.html',
   'styles.css',
   'site.js',
@@ -27,7 +28,7 @@ for (const name of COPY) {
   cpSync(join(root, name), join(dist, name), { recursive: true });
 }
 
-for (const page of ['index.html', 'howto/index.html']) {
+for (const page of ['index.html', 'howto/index.html', 'try/index.html']) {
   const path = join(dist, page);
   writeFileSync(path, applyReleaseToHtml(readFileSync(path, 'utf8'), release));
 }

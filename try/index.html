@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Try setting up a store on OpenBazaar</title>
+  <meta name="description" content="Try setting up an OpenBazaar store in your browser. No wallet and no sign-up.">
+  <link rel="icon" href="/ob-market-logo-256.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/sell/sell.css">
+  <link rel="stylesheet" href="/try/try.css">
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/try/try.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/ob-market-logo-256.png" width="36" height="36" alt=""><span>OpenBazaar</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/sell/">Become a seller</a></li>
+        <li><a href="/howto/">Howto</a></li>
+      </ul>
+      <a class="button button-small" href="/#start">Get the app</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section try-section">
+      <div class="wrap try-wrap">
+        <p class="eyebrow">Try it out yourself</p>
+        <h1>Set up a store, right here in your browser</h1>
+        <p class="section-intro">Three short steps, like the ones in the OpenBazaar app. No wallet, no sign-up, and nothing gets published.</p>
+
+        <ol class="try-progress" aria-label="Setup steps">
+          <li data-progress="1" aria-current="step"><span>1</span> Your store</li>
+          <li data-progress="2"><span>2</span> First listing</li>
+          <li data-progress="3"><span>3</span> Payments</li>
+          <li data-progress="4"><span>4</span> Preview</li>
+        </ol>
+
+        <noscript><p class="notice">This simulator needs JavaScript. You can still <a href="/#start">download the app</a> or <a href="/sell/">sign up as a founding seller</a>.</p></noscript>
+
+        <div id="simulator" class="try-panel">
+          <form id="step-1" class="try-step" novalidate autocomplete="off">
+            <div><h2 tabindex="-1">Set up your store</h2><p class="try-hint">Store identity</p></div>
+            <div class="seller-field">
+              <label for="store-name">Display name</label>
+              <input id="store-name" type="text" maxlength="64" placeholder="Brook and Pine" required aria-describedby="store-name-hint store-name-error">
+              <p class="try-hint" id="store-name-hint">Buyers see this name on your listings. It is the store's public name.</p>
+              <p class="seller-error" id="store-name-error" hidden></p>
+            </div>
+            <div class="seller-field">
+              <span class="try-label">Store avatar <span class="seller-optional">Optional</span></span>
+              <div class="try-upload">
+                <span class="try-avatar" id="avatar-preview" aria-hidden="true">?</span>
+                <div class="try-upload-actions">
+                  <label class="button button-quiet button-small try-file"><span id="avatar-label">Add avatar</span><input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="avatar-hint avatar-error"></label>
+                  <button class="try-link" type="button" id="avatar-remove" hidden>Remove</button>
+                </div>
+              </div>
+              <p class="try-hint" id="avatar-hint">PNG, JPEG, WebP or GIF. The image stays on your device.</p>
+              <p class="seller-error" id="avatar-error" hidden></p>
+            </div>
+            <div class="seller-field">
+              <label for="tagline">Tagline <span class="seller-optional">Optional</span></label>
+              <input id="tagline" type="text" maxlength="120" placeholder="One line about what you make or sell">
+            </div>
+            <div class="try-actions"><span></span><button class="button" type="submit">Open my store</button></div>
+          </form>
+
+          <form id="step-2" class="try-step" novalidate autocomplete="off" hidden>
+            <div><h2 tabindex="-1">New listing</h2><p class="try-hint">Add the first thing you want to sell.</p></div>
+            <div class="seller-field">
+              <label for="listing-title">Title</label>
+              <input id="listing-title" type="text" maxlength="120" required aria-describedby="listing-title-error">
+              <p class="seller-error" id="listing-title-error" hidden></p>
+            </div>
+            <div class="seller-field">
+              <label for="category">Category</label>
+              <select id="category" required aria-describedby="category-error">
+                <option value="">Choose a category…</option>
+                <option>Books</option>
+                <option>Art and collectibles</option>
+                <option>Clothing and shoes</option>
+                <option>Electronics</option>
+                <option>Home and kitchen</option>
+                <option>Toys and games</option>
+                <option>Sports and outdoors</option>
+                <option>Health and beauty</option>
+                <option>Jewelry and accessories</option>
+                <option>Music and media</option>
+                <option>Tools and supplies</option>
+                <option>Digital goods</option>
+                <option>Food and drink</option>
+                <option>Vehicles and parts</option>
+                <option>Other</option>
+              </select>
+              <p class="seller-error" id="category-error" hidden></p>
+            </div>
+            <div class="seller-field">
+              <span class="try-label">Photos</span>
+              <div class="try-upload">
+                <img id="photo-preview" class="try-photo" alt="Listing photo preview" hidden>
+                <div class="try-upload-actions">
+                  <label class="button button-quiet button-small try-file"><span id="photo-label">Add photos</span><input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="photo-hint photo-error"></label>
+                  <button class="try-link" type="button" id="photo-sample">Use a sample photo</button>
+                  <button class="try-link" type="button" id="photo-remove" hidden>Remove</button>
+                </div>
+              </div>
+              <p class="try-hint" id="photo-hint">At least one photo is required to publish. Your photo is only previewed in this browser and is never uploaded.</p>
+              <p class="seller-error" id="photo-error" hidden></p>
+            </div>
+            <div class="seller-pair">
+              <div class="seller-field">
+                <label for="currency">Price currency</label>
+                <select id="currency"><option value="USD">USD</option><option value="SAT">Bitcoin (sats)</option></select>
+              </div>
+              <div class="seller-field">
+                <label for="price" id="price-label">Price (USD)</label>
+                <input id="price" type="text" inputmode="decimal" maxlength="20" placeholder="12.50" required aria-describedby="price-hint price-error">
+                <p class="try-hint" id="price-hint">Buyers pay the crypto value of this price when they order.</p>
+                <p class="seller-error" id="price-error" hidden></p>
+              </div>
+            </div>
+            <div class="seller-field">
+              <label for="ship-from">Ships from</label>
+              <select id="ship-from" required aria-describedby="ship-from-hint ship-from-error"><option value="">Choose a country…</option><option>Afghanistan</option><option>Aland Islands</option><option>Albania</option><option>Algeria</option><option>American Samoa</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>British Virgin Islands</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Caribbean Netherlands</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Christmas Island</option><option>Cocos Islands</option><option>Colombia</option><option>Comoros</option><option>Congo Republic</option><option>Cook Islands</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Curacao</option><option>Cyprus</option><option>Czechia</option><option>DR Congo</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Falkland Islands</option><option>Faroe Islands</option><option>Fiji</option><option>Finland</option><option>France</option><option>French Guiana</option><option>French Polynesia</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Gibraltar</option><option>Greece</option><option>Greenland</option><option>Grenada</option><option>Guadeloupe</option><option>Guam</option><option>Guatemala</option><option>Guernsey</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Isle of Man</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option><option>Jamaica</option><option>Japan</option><option>Jersey</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macao</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mayotte</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Caledonia</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>Niue</option><option>Norfolk Island</option><option>North Korea</option><option>North Macedonia</option><option>Northern Mariana Islands</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Qatar</option><option>Reunion</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Barthelemy</option><option>Saint Helena</option><option>Saint Kitts-Nevis</option><option>Saint Lucia</option><option>Saint Martin</option><option>Saint Pierre-Miquelon</option><option>Saint Vincent-Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome-Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Sint Maarten</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Turks and Caicos</option><option>Tuvalu</option><option>US Virgin Islands</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Wallis and Futuna</option><option>Western Sahara</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select>
+              <p class="try-hint" id="ship-from-hint">Only the country is published.</p>
+              <p class="seller-error" id="ship-from-error" hidden></p>
+            </div>
+            <div class="try-actions"><button class="button button-quiet" type="button" data-back="1">Back</button><button class="button" type="submit">Continue to payments</button></div>
+          </form>
+
+          <form id="step-3" class="try-step" novalidate hidden>
+            <div><h2 tabindex="-1">Payments</h2><p class="try-hint">Choose what your store accepts.</p></div>
+            <ul class="try-coins">
+              <li><div class="try-coin-head"><label for="coin-bitcoin">Bitcoin</label><input type="checkbox" role="switch" id="coin-bitcoin" value="Bitcoin" checked aria-describedby="coin-bitcoin-note"></div><p id="coin-bitcoin-note">Each accepted order receives a fresh payment address. Payments go straight to your own wallet on the Bitcoin network.</p></li>
+              <li><div class="try-coin-head"><label for="coin-lightning">Lightning</label><input type="checkbox" role="switch" id="coin-lightning" value="Lightning" checked aria-describedby="coin-lightning-note"></div><p id="coin-lightning-note">Buyers pay a Lightning invoice. To receive Lightning payments you need inbound liquidity: use a Lightning service provider, which can open a channel when the first payment arrives and keep a fee, or open channels yourself. Direct pay only, no escrow. Experimental.</p></li>
+              <li><div class="try-coin-head"><label for="coin-monero">Monero</label><input type="checkbox" role="switch" id="coin-monero" value="Monero" checked aria-describedby="coin-monero-note"></div><p id="coin-monero-note">Buyers pay a subaddress that your node watches. The first sync can take a while. Direct pay only, no escrow. Experimental.</p></li>
+              <li><div class="try-coin-head"><label for="coin-zcash">Zcash</label><input type="checkbox" role="switch" id="coin-zcash" value="Zcash" checked aria-describedby="coin-zcash-note"></div><p id="coin-zcash-note">Buyers pay a shielded address that your node watches. Direct pay only, no escrow.</p></li>
+              <li><strong>Moderated escrow</strong><p>Moderated escrow runs on the test network only. It is off on mainnet.</p></li>
+            </ul>
+            <p class="seller-error" id="coins-error" role="status" hidden></p>
+            <div class="try-actions"><button class="button button-quiet" type="button" data-back="2">Back</button><button class="button" type="submit">Preview my store</button></div>
+          </form>
+        </div>
+
+        <div id="step-4" class="try-final" hidden>
+          <div class="try-final-head"><h2 tabindex="-1">Your storefront preview</h2><p class="try-hint">This exists only in your browser. Download OpenBazaar to open a real store.</p></div>
+          <div class="shop">
+            <div class="shop-bar"><div class="shop-brand"><img src="/ob-market-logo-256.png" width="32" height="32" alt=""><span>OpenBazaar</span></div><span class="shop-badge">Simulation</span></div>
+            <div class="shop-content">
+              <div class="shop-store-head">
+                <span class="shop-avatar" id="shop-avatar"></span>
+                <div class="shop-store-text"><h3 id="shop-name"></h3><p class="shop-tagline" id="shop-tagline"></p></div>
+              </div>
+              <p class="shop-accepts" id="shop-accepts"></p>
+              <div class="shop-grid">
+                <article class="shop-tile">
+                  <div class="shop-thumb"><img id="shop-photo" alt=""></div>
+                  <div class="shop-body">
+                    <h4 id="shop-title"></h4>
+                    <p class="shop-price" id="shop-price"></p>
+                    <p class="shop-meta" id="shop-meta"></p>
+                  </div>
+                </article>
+              </div>
+              <div class="shop-foot">Simulated store. Nothing here has been published.</div>
+            </div>
+          </div>
+
+          <div class="try-cta" id="download">
+            <h2>Open this store for real</h2>
+            <p class="try-hint">Buyers pay in crypto directly to your own wallet, and OpenBazaar charges no fees.</p>
+            <div class="actions">
+              <a id="primary-download" class="button" href="/#start">Download OpenBazaar</a>
+              <a class="button button-quiet" href="/sell/">Become a founding seller</a>
+            </div>
+            <p class="try-hint" id="authentic-goods">Counterfeit or replica goods aren't welcome on OpenBazaar.</p>
+            <p class="try-hint" id="download-note"></p>
+            
+            <details class="try-other">
+              <summary>Other downloads</summary>
+              <ul>
+                <li><a data-release-asset="dmg" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.26/OpenBazaar_0.1.0-alpha.26_universal.dmg" data-download>Download for Mac</a></li>
+                <li><a data-release-asset="exe" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.26/OpenBazaar_0.1.0-alpha.26_x64-setup.exe" data-download>Download for Windows</a></li>
+                <li><a data-release-asset="appimage" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.26/OpenBazaar_0.1.0-alpha.26_amd64.AppImage" data-download>Download AppImage for Linux</a></li>
+                <li><a data-release-asset="deb" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.26/OpenBazaar_0.1.0-alpha.26_amd64.deb" data-download>Download .deb for Debian and Ubuntu</a></li>
+                <li><a data-release-asset="apk" href="https://github.com/OpenBazaar/openbazaar-rs/releases/download/v0.1.0-alpha.26/OpenBazaar_0.1.0-alpha.26_android.apk" data-download>Download the Android APK</a></li>
+              </ul>
+            </details>
+            <p class="notice" role="note"><strong>Alpha on mainnet</strong> OpenBazaar is an alpha on Bitcoin mainnet and uses real money. Moderated escrow is off on mainnet. Back up your recovery phrase before you receive anything.</p>
+          </div>
+          <div class="try-actions try-final-actions">
+            <button class="try-link" type="button" data-back="3">Back to payments</button>
+            <button class="try-link" type="button" id="restart">Start over</button>
+          </div>
+        </div>
+
+        <p class="try-privacy">Everything you enter and every image you choose stays in this page and disappears when you leave or reload. This page only sends anonymous totals when someone starts the simulator, finishes it, or clicks a download link. It does not store your IP address or any per-user data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-bottom"><span>Anonymous aggregate counts only. No third-party requests.</span><span>Alpha on mainnet. Real funds. Back up your recovery phrase.</span><a href="/">Back to the homepage</a></div>
+  </footer>
+</body>
+</html>
