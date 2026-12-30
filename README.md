@@ -60,3 +60,27 @@ with `tectonic main.tex` (mirrored from `docs/paper/` in
 OpenBazaar/openbazaar-rs); rebuild `paper/openbazaar.pdf`,
 `paper/preview.png`, and `paper/index.html` from source rather than editing
 the PDF by hand.
+
+## Seller interest form
+
+`/sell/` collects interest from prospective founding sellers. `POST /api/sell-interest`
+stores each submission as a separate private JSON object in the Vercel Blob store
+`openbazaar-sell-interest`. Preview and production submissions use separate prefixes:
+`sell-interest/preview/submissions/` and `sell-interest/production/submissions/`.
+
+Read submissions with `GET /api/sell-interest` and the header
+`Authorization: Bearer <SELL_INTEREST_ADMIN_TOKEN>`. The response contains the total
+`count` and up to 100 `submissions`, newest first. If `nextOffset` is not null,
+request `GET /api/sell-interest?offset=<nextOffset>` for the next page.
+An administrator can delete one submission with
+`DELETE /api/sell-interest?id=<submission id>` using the same header.
+
+Required environment variables for Preview and Production:
+
+- `BLOB_READ_WRITE_TOKEN`: created automatically when the private Blob store is connected.
+- `SELL_INTEREST_ADMIN_TOKEN`: a random token of at least 32 characters.
+- `SELL_INTEREST_IP_SALT`: a separate random secret used to hash IP addresses for rate limiting.
+
+The form rejects submissions that fill its hidden honeypot and allows 10 valid
+submissions per IP address per hour. Rate-limit records contain only a keyed hash
+of the IP address, change each hour, and expire automatically after at least one day.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <title>Become a founding seller on OpenBazaar</title>
+  <meta name="description" content="Volunteer to be a founding seller on OpenBazaar, an early alpha marketplace where buyers pay in crypto directly to your own wallet and OpenBazaar charges no fees.">
+  <link rel="icon" href="/ob-market-logo-256.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/sell/sell.css">
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/sell/sell.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/ob-market-logo-256.png" width="36" height="36" alt=""><span>OpenBazaar</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/#sell">Selling</a></li>
+        <li><a href="/howto/">Howto</a></li>
+        <li><a href="#seller-signup" aria-current="page">Sign up</a></li>
+      </ul>
+      <a class="button button-small" href="/#start">Get the app</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section seller-section">
+      <div class="wrap seller-layout">
+        <div class="seller-pitch">
+          <p class="eyebrow">Founding sellers</p>
+          <h1>Help us build a marketplace you run yourself</h1>
+          <p class="section-intro">We're looking for a few volunteer sellers to open shops on OpenBazaar and tell us what breaks. Expect bugs. Here's what you're signing up for.</p>
+
+          <ul class="seller-facts">
+            <li><strong>This is an alpha on Bitcoin mainnet.</strong> It uses real money. Back up your recovery phrase before you receive anything.</li>
+            <li><strong>Moderated escrow is off.</strong> Buyers pay directly. No escrow moderator holds the payment or settles disputes.</li>
+            <li><strong>Keep your shop online.</strong> Leave the desktop app or a home node, such as Umbrel or Start9, running while you want to sell.</li>
+            <li><strong>You get paid in crypto, straight to your own wallet.</strong> OpenBazaar charges no fees. Normal network fees still apply.</li>
+          </ul>
+
+          <div class="seller-offer">
+            <h2>What founding sellers get</h2>
+            <p>Hands-on help over chat, plus a spot in a featured row on <a href="https://shop.openbazaar.org">shop.openbazaar.org</a> once that feature ships.</p>
+          </div>
+        </div>
+
+        <div id="seller-signup" class="seller-panel">
+          <h2 id="form-heading">Sign up as a founding seller</h2>
+          <p class="seller-hint">You don't need to give your real name.</p>
+          <div id="form-status" class="seller-status" role="alert" tabindex="-1" hidden></div>
+          <div id="form-success" class="seller-success" role="status" tabindex="-1" hidden></div>
+
+          <form id="seller-form" action="/api/sell-interest" method="post">
+            <div class="seller-pair">
+              <div class="seller-field">
+                <label for="contactMethod">How should we contact you?</label>
+                <select id="contactMethod" name="contactMethod" required aria-describedby="contactMethod-error">
+                  <option value="">Choose one</option>
+                  <option value="email">Email</option>
+                  <option value="x">X</option>
+                  <option value="nostr">Nostr npub</option>
+                  <option value="signal">Signal</option>
+                  <option value="session">Session</option>
+                </select>
+                <p class="seller-error" id="contactMethod-error" hidden></p>
+              </div>
+
+              <div class="seller-field">
+                <label for="contact">Contact address or handle</label>
+                <input id="contact" name="contact" type="text" maxlength="200" required autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="contact-error">
+                <p class="seller-error" id="contact-error" hidden></p>
+              </div>
+            </div>
+
+          <fieldset class="seller-field" id="categories-group" aria-describedby="categories-error">
+            <legend>What do you sell? <span class="seller-optional">Choose all that apply</span></legend>
+            <div class="seller-choices seller-choices-two">
+              <label class="seller-choice"><input type="checkbox" name="categories" value="trading-cards"><span>Trading cards <small>Pokemon, One Piece, sports, MTG</small></span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="toys-collectibles"><span>Toys and collectibles <small>Funko and similar</small></span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="sneakers"><span>Sneakers</span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="clothing"><span>Streetwear and clothing</span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="privacy-security"><span>Privacy and security gear</span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="crypto-merch"><span>Crypto merch</span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="handmade"><span>Handmade</span></label>
+              <label class="seller-choice"><input type="checkbox" name="categories" value="other"><span>Other</span></label>
+            </div>
+            <p class="seller-error" id="categories-error" hidden></p>
+          </fieldset>
+
+            <div class="seller-field">
+              <label for="sells">Describe what you sell <span class="seller-optional">Optional, unless you choose Other</span></label>
+              <textarea id="sells" name="sells" rows="3" maxlength="1000" aria-describedby="sells-error"></textarea>
+              <p class="seller-error" id="sells-error" hidden></p>
+            </div>
+
+            <div class="seller-pair">
+              <div class="seller-field">
+                <label for="listingCount">Roughly how many items or listings? <span class="seller-optional">Optional</span></label>
+                <select id="listingCount" name="listingCount" aria-describedby="listingCount-error">
+                  <option value="">Prefer not to say</option>
+                  <option value="1-10">1-10</option>
+                  <option value="11-50">11-50</option>
+                  <option value="51-200">51-200</option>
+                  <option value="200+">200+</option>
+                </select>
+                <p class="seller-error" id="listingCount-error" hidden></p>
+              </div>
+              <div class="seller-field">
+                <label for="link">Current shop or profile <span class="seller-optional">Optional</span></label>
+                <input id="link" name="link" type="url" maxlength="500" placeholder="https://" autocomplete="url" aria-describedby="link-error">
+                <p class="seller-error" id="link-error" hidden></p>
+              </div>
+            </div>
+
+          <fieldset class="seller-field" id="coins-group" aria-describedby="coins-error">
+            <legend>Coins you'd accept <span class="seller-optional">Choose all that apply</span></legend>
+            <div class="seller-choices">
+              <label class="seller-choice"><input type="checkbox" name="coins" value="btc"><span>BTC</span></label>
+              <label class="seller-choice"><input type="checkbox" name="coins" value="lightning"><span>Lightning</span></label>
+              <label class="seller-choice"><input type="checkbox" name="coins" value="xmr"><span>XMR</span></label>
+              <label class="seller-choice"><input type="checkbox" name="coins" value="zec"><span>ZEC</span></label>
+            </div>
+            <p class="seller-error" id="coins-error" hidden></p>
+          </fieldset>
+
+          <fieldset class="seller-field" id="hosting-group" aria-describedby="hosting-error">
+            <legend>How would you run it? <span class="seller-optional"></span></legend>
+            <div class="seller-choices">
+              <label class="seller-choice"><input type="radio" name="hosting" value="desktop" required><span>Desktop</span></label>
+              <label class="seller-choice"><input type="radio" name="hosting" value="umbrel"><span>Umbrel</span></label>
+              <label class="seller-choice"><input type="radio" name="hosting" value="start9"><span>Start9</span></label>
+              <label class="seller-choice"><input type="radio" name="hosting" value="unsure"><span>Not sure</span></label>
+            </div>
+            <p class="seller-error" id="hosting-error" hidden></p>
+          </fieldset>
+
+            <div class="seller-field">
+              <label for="notes">Anything else <span class="seller-optional">Optional</span></label>
+              <textarea id="notes" name="notes" rows="3" maxlength="2000" aria-describedby="notes-error"></textarea>
+              <p class="seller-error" id="notes-error" hidden></p>
+            </div>
+
+            <div class="seller-honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="seller-privacy" id="privacy-note">We store what you enter here and the time you send it in private storage on Vercel, which hosts this site. We use it only to follow up about your interest in selling. To limit spam, we also keep a temporary salted hash of your IP address, not the address itself. This page has no analytics or trackers. Don't include your recovery phrase or other secrets.</p>
+
+            <button class="button seller-submit" type="submit" aria-describedby="privacy-note">Send my details</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-bottom"><span>No analytics. No third-party requests.</span><span>Alpha on mainnet. Real funds. Back up your recovery phrase.</span><a href="/">Back to the homepage</a></div>
+  </footer>
+</body>
+</html>
