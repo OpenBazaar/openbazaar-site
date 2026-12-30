@@ -287,3 +287,5 @@ h1 { font: 500 clamp(40px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -0.
 }
 
 .sell-signup { margin-top: 32px; }
+
+.sim-promo { margin-top: 24px; color: var(--text-2); }

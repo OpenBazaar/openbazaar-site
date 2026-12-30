@@ -1,0 +1,84 @@
+.try-section { padding-block: 56px 72px; }
+.try-wrap { max-width: 920px; }
+.try-wrap > h1 { max-width: 800px; }
+.try-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 16px 0 0; margin: 36px 0 20px; scroll-margin-top: 80px; }
+.try-progress li { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 2px solid var(--line-strong); color: var(--text-3); font: 400 13px/1.3 var(--mono); }
+.try-progress li[aria-current="step"] { border-color: var(--cyan); color: var(--text); }
+.try-progress li.is-done { border-color: var(--cyan); color: var(--cyan); }
+.try-panel { padding: 32px; border: 1px solid var(--line-strong); background: var(--panel); }
+.try-step { display: grid; gap: 24px; }
+.try-step h2:focus, .try-final h2:focus { outline: none; }
+.try-step h2, .try-final-head h2, .try-cta h2 { font: 500 32px/1.15 var(--display); }
+.try-hint { color: var(--text-2); font-size: 14px; }
+.try-label { font-size: 15px; font-weight: 500; }
+.try-upload { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.try-avatar { width: 64px; height: 64px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: var(--raised); border: 1px solid var(--line-strong); font: 500 26px/1 var(--display); }
+.try-avatar img, .shop-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.try-photo { width: 112px; height: 112px; object-fit: cover; border: 1px solid var(--line-strong); }
+.try-upload-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
+.try-file { position: relative; cursor: pointer; overflow: hidden; }
+.try-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.try-file:focus-within { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.try-link { padding: 4px 0; border: 0; background: none; color: var(--cyan); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.try-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.try-coins { list-style: none; padding: 0; display: grid; gap: 12px; }
+.try-coins li { padding: 16px; border: 1px solid var(--line-strong); background: var(--bg); }
+.try-coin-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.try-coin-head label { flex: 1; font-weight: 500; cursor: pointer; }
+.try-coin-head input { width: 22px; height: 22px; margin: 0; accent-color: var(--cyan); cursor: pointer; }
+.try-coins p { margin-top: 6px; color: var(--text-2); font-size: 14px; }
+.try-coins strong { font-weight: 500; }
+.try-final-head { display: grid; gap: 8px; margin-bottom: 20px; }
+.try-cta { margin-top: 32px; padding: 32px; border: 1px solid var(--line-strong); border-top: 2px solid var(--cyan); background: var(--panel); display: grid; gap: 16px; }
+.try-cta h2, .try-cta p { margin: 0; }
+.try-cta .notice { margin-top: 4px; }
+.try-other summary { color: var(--text-2); font-size: 14px; }
+.try-other ul { margin-top: 12px; padding-left: 20px; display: grid; gap: 6px; }
+.try-final-actions { margin-top: 20px; }
+.try-privacy { margin-top: 28px; color: var(--text-3); font-size: 13px; }
+
+/* Storefront styling follows the public store pages on shop.openbazaar.org. */
+.shop {
+  --s-ink: #F9FAFB; --s-paper: #0B0F17; --s-line: #1F2937; --s-surface: #111827;
+  --s-secondary: #9CA3AF; --s-selected: #1E3A5F;
+  background: var(--s-paper); color: var(--s-ink); border: 1px solid var(--s-line);
+  font: 400 14px/1.5 "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: light) {
+  .shop { --s-ink: #173b58; --s-paper: #f8fafc; --s-line: #dce4ed; --s-surface: #ffffff; --s-secondary: #536779; --s-selected: #dce4ed; }
+}
+.shop-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--s-line); }
+.shop-brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 500; letter-spacing: -1px; }
+.shop-brand img { border-radius: 8px; }
+.shop-badge { border: 1px solid var(--s-line); background: var(--s-surface); border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--s-secondary); }
+.shop-content { padding: 28px 24px; }
+.shop-store-head { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+.shop-store-text { min-width: 0; }
+.shop-avatar { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 12px; overflow: hidden; border: 3px solid var(--s-surface); background: var(--s-selected); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 600; }
+.shop-store-head h3 { font: 700 32px/1.2 "Instrument Sans", Arial, sans-serif; }
+.shop-tagline { color: var(--s-secondary); margin: 4px 0 0; font-size: 14px; }
+.shop-accepts { color: var(--s-secondary); font-size: 15px; margin: 18px 0 24px; }
+.shop-grid { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.shop-tile { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shop-thumb { aspect-ratio: 1; background: var(--s-surface); border: 1px solid var(--s-line); border-radius: 8px; overflow: hidden; }
+.shop-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shop-body { display: grid; gap: 4px; padding: 0 2px; }
+.shop-body h4 { font: 500 16px/1.35 "Instrument Sans", Arial, sans-serif; min-height: 2.7em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shop-price { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.shop-meta { font-size: 13px; color: var(--s-secondary); }
+.shop-foot { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--s-line); color: var(--s-secondary); font-size: 13px; }
+.sim-promo { margin-top: 24px; color: var(--text-2); }
+.sim-promo a { display: inline-block; padding-block: 4px; }
+
+@media (max-width: 600px) {
+  .try-section { padding-block: 36px 48px; }
+  .try-progress { margin-top: 24px; gap: 4px; }
+  .try-progress li { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 8px; font-size: 11px; }
+  .try-panel, .try-cta { padding: 20px 16px; }
+  .try-step h2, .try-final-head h2, .try-cta h2 { font-size: 27px; }
+  .try-actions .button { flex: 1; }
+  .try-cta .button { width: 100%; }
+  .shop-bar, .shop-content { padding: 16px; }
+  .shop-store-head h3 { font-size: 26px; }
+}

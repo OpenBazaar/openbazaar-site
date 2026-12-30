@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/test-release.mjs && node scripts/test-sell-interest.mjs",
+    "test": "node scripts/test-release.mjs && node scripts/test-sell-interest.mjs && node scripts/test-simulator.mjs",
     "verify": "node scripts/verify-build.mjs"
   },
   "dependencies": {
